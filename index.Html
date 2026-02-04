@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mid Summer Get Together 2026 - Tracker</title>
+  <style>
+    :root{
+      --bg:#f6f2f7;
+      --card:#ffffff;
+      --ink:#1e1b2e;
+      --muted:#6a627f;
+      --purple:#6b4aa6;
+      --deep:#2b2352;
+      --pink:#d86aa7;
+      --good:#1f9d6a;
+      --warn:#d28a1a;
+      --bad:#b43c3c;
+      --ring:#e7e1f0;
+      --shadow: 0 10px 30px rgba(20,10,40,.08);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #ceb0d8 0, #ceb0d8 240px, var(--bg) 240px);
+      color:var(--ink);
+    }
+
+    header{
+      padding: 18px 16px 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .title{
+      display:flex;
+      gap:14px;
+      align-items:flex-end;
+      flex-wrap:wrap;
+    }
+    .title h1{
+      margin:0;
+      font-weight:800;
+      letter-spacing:-.02em;
+      font-size: clamp(26px, 5vw, 46px);
+      line-height: 1;
+      text-transform: lowercase;
+    }
+    .title .year{
+      font-weight:800;
+      color: rgba(30,27,46,.75);
+      padding-bottom: 6px;
+    }
+    .subtitle{
+      margin-top:10px;
+      color: rgba(30,27,46,.7);
+      font-weight: 600;
+    }
+    .meta{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      color: rgba(30,27,46,.8);
+      font-size: 14px;
+    }
+    .pill{
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(255,255,255,.6);
+      border-radius: 999px;
+      padding: 6px 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    main{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px 26px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      main{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(30,27,46,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .card h2{
+      margin:0 0 8px;
+      font-size: 16px;
+      letter-spacing: .01em;
+    }
+    .small{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    /* Dashboard */
+    .dash{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 420px){
+      .dash{grid-template-columns:1fr}
+    }
+    .stat{
+      border-radius: 14px;
+      border: 1px solid rgba(30,27,46,.08);
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(107,74,166,.06), rgba(107,74,166,.02));
+    }
+    .stat .k{
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .stat .v{
+      margin-top:6px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(30,27,46,.12);
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(30,27,46,.85);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--warn);
+    }
+    .dot.good{background: var(--good)}
+    .dot.bad{background: var(--bad)}
+
+    /* Grid of points */
+    .gridWrap{
+      margin-top: 10px;
+      display:flex;
+      gap: 14px;
+      flex-wrap:wrap;
+    }
+    .pointsGrid{
+      flex: 1 1 420px;
+      background: linear-gradient(180deg, var(--deep), #3a2f70);
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .pointsGrid:before{
+      content:"";
+      position:absolute;
+      inset:-40px -40px auto auto;
+      width:140px; height:140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(216,106,167,.35), rgba(216,106,167,0));
+      transform: rotate(15deg);
+    }
+    .gridTitle{
+      position:relative;
+      z-index:1;
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:10px;
+      color: rgba(255,255,255,.92);
+      margin-bottom: 10px;
+    }
+    .gridTitle .right{
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      font-weight: 700;
+    }
+
+    .circles{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .circleBtn{
+      appearance:none;
+      border:none;
+      background: rgba(255,255,255,.92);
+      color: #14112b;
+      border-radius: 999px;
+      padding: 12px 0;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.18);
+      cursor:pointer;
+      transition: transform .05s ease, filter .15s ease;
+    }
+    .circleBtn:active{transform: scale(.98)}
+    .circleBtn.selected{
+      background: var(--pink);
+      color: #1b0e22;
+      box-shadow: 0 10px 22px rgba(216,106,167,.35);
+    }
+    .circleBtn.milestone20{outline: 3px solid rgba(216,106,167,.35)}
+    .circleBtn.milestone30{outline: 3px solid rgba(255,255,255,.35)}
+
+    .side{
+      flex: 0 0 280px;
+      min-width: 260px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .level{
+      border: 1px solid rgba(30,27,46,.08);
+      border-radius: 16px;
+      padding: 12px;
+      background: #fff;
+    }
+    .level .hdr{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .level .n{
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .level .req{
+      font-weight: 900;
+      color: var(--purple);
+    }
+    .level .desc{
+      margin-top:6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .level.ok{
+      border-color: rgba(31,157,106,.35);
+      background: linear-gradient(180deg, rgba(31,157,106,.07), #fff);
+    }
+
+    /* Team builders + eligibility */
+    .seg{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .seg button{
+      border:1px solid rgba(30,27,46,.14);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor:pointer;
+    }
+    .seg button.active{
+      background: rgba(107,74,166,.12);
+      border-color: rgba(107,74,166,.35);
+    }
+
+    .toggleRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(30,27,46,.10);
+      background: linear-gradient(180deg, rgba(216,106,167,.06), rgba(216,106,167,.02));
+    }
+    .toggleRow label{
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .toggleRow input{transform: scale(1.2)}
+
+    /* Backup */
+    textarea{
+      width:100%;
+      min-height: 120px;
+      border-radius: 14px;
+      border:1px solid rgba(30,27,46,.14);
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      color: #17122f;
+      background: #fff;
+    }
+    .btnRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .btn{
+      border:none;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 900;
+      cursor:pointer;
+      background: var(--deep);
+      color:#fff;
+    }
+    .btn.ghost{
+      background: #fff;
+      color: var(--deep);
+      border:1px solid rgba(30,27,46,.14);
+    }
+
+    footer{
+      max-width:980px;
+      margin: 0 auto;
+      padding: 0 16px 24px;
+      color: rgba(30,27,46,.7);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="title">
+      <h1>the mid summer<br/>get together</h1>
+      <div class="year">2026</div>
+    </div>
+    <div class="subtitle">Digital tracker (Achiever Points + New Team Builders)</div>
+    <div class="meta">
+      <div class="pill">Qualification period: <strong>1 Feb - 17 Apr 2026</strong></div>
+      <div class="pill">Event: <strong>Sat 13 Jun 2026</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT -->
+    <section class="card">
+      <h2>Progress</h2>
+      <div class="small">Tap circles to mark points achieved. Saved automatically on this device.</div>
+
+      <div class="dash">
+        <div class="stat">
+          <div class="k">Achiever Points</div>
+          <div class="v" id="pointsTotal">0</div>
+          <div class="badge" id="pointsBadge">
+            <span class="dot" id="pointsDot"></span>
+            <span id="pointsBadgeText">Keep going</span>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="k">New Team Builders</div>
+          <div class="v" id="tbTotal">0</div>
+          <div class="badge" id="tbBadge">
+            <span class="dot" id="tbDot"></span>
+            <span id="tbBadgeText">Add 1+ to qualify</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gridWrap">
+        <div class="pointsGrid">
+          <div class="gridTitle">
+            <div><strong>Achiever Points</strong></div>
+            <div class="right">Tap to toggle</div>
+          </div>
+          <div class="circles" id="circles"></div>
+        </div>
+
+        <div class="side">
+          <div class="level" id="level20">
+            <div class="hdr">
+              <div class="n">Level 1</div>
+              <div class="req">20+ points + 1 TB</div>
+            </div>
+            <div class="desc">2 tickets to the event.</div>
+          </div>
+
+          <div class="level" id="level30">
+            <div class="hdr">
+              <div class="n">Level 2</div>
+              <div class="req">30+ points + 2 TB</div>
+            </div>
+            <div class="desc">2 tickets to the event + an overnight stay.</div>
+          </div>
+
+          <div class="card" style="padding:12px; box-shadow:none; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: rgba(255,255,255,.9)">
+            <div style="font-weight:900; margin-bottom:6px;">Definition</div>
+            <div style="font-size:12px; line-height:1.35; color: rgba(255,255,255,.78);">
+              A <strong>Team Builder</strong> is a new recruit who goes on to gather a customer that’s not themselves.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <aside class="card">
+      <h2>Eligibility</h2>
+      <div class="small">These toggles help mirror the paper tracker.</div>
+
+      <div style="margin-top:10px;">
+        <div style="font-weight:900;">New Team Builders</div>
+        <div class="seg" id="tbSeg">
+          <button type="button" data-tb="0">0</button>
+          <button type="button" data-tb="1">1</button>
+          <button type="button" data-tb="2">2</button>
+        </div>
+      </div>
+
+      <div class="toggleRow">
+        <label for="powerUp">Power Up 2026 booked + attended</label>
+        <input id="powerUp" type="checkbox" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <div style="font-weight:900;">Quick actions</div>
+        <div class="btnRow">
+          <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+          <button class="btn" id="exportBtn" type="button">Export / Backup</button>
+          <button class="btn ghost" id="importBtn" type="button">Import</button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div style="font-weight:900;">Backup (copy/paste)</div>
+        <div class="small">Export creates JSON. Import overwrites current progress.</div>
+        <textarea id="backupBox" placeholder="Export will appear here..."></textarea>
+      </div>
+
+      <div style="margin-top:12px;" class="small">
+        Note: Points can fluctuate - use Partner Portal as the source of truth.
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Built as a lightweight single-file tracker for quick mobile tapping. Stores data locally on this device only.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "midSummerTracker2026_v1";
+
+    /** State */
+    let state = {
+      selectedPoints: [], // array of numbers 1..30
+      teamBuilders: 0,    // 0..2
+      powerUp: false
+    };
+
+    /** Elements */
+    const circlesEl = document.getElementById("circles");
+    const pointsTotalEl = document.getElementById("pointsTotal");
+    const tbTotalEl = document.getElementById("tbTotal");
+
+    const pointsBadgeText = document.getElementById("pointsBadgeText");
+    const pointsDot = document.getElementById("pointsDot");
+
+    const tbBadgeText = document.getElementById("tbBadgeText");
+    const tbDot = document.getElementById("tbDot");
+
+    const level20 = document.getElementById("level20");
+    const level30 = document.getElementById("level30");
+
+    const tbSeg = document.getElementById("tbSeg");
+    const powerUpEl = document.getElementById("powerUp");
+
+    const resetBtn = document.getElementById("resetBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const backupBox = document.getElementById("backupBox");
+
+    /** Init UI */
+    function buildCircles(){
+      circlesEl.innerHTML = "";
+      for(let i=1;i<=30;i++){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "circleBtn";
+        btn.textContent = i;
+
+        if(i === 20) btn.classList.add("milestone20");
+        if(i === 30) btn.classList.add("milestone30");
+
+        btn.addEventListener("click", () => togglePoint(i));
+        circlesEl.appendChild(btn);
+      }
+    }
+
+    function togglePoint(n){
+      const idx = state.selectedPoints.indexOf(n);
+      if(idx >= 0) state.selectedPoints.splice(idx, 1);
+      else state.selectedPoints.push(n);
+
+      state.selectedPoints.sort((a,b)=>a-b);
+      persist();
+      render();
+    }
+
+    function setTeamBuilders(n){
+      state.teamBuilders = n;
+      persist();
+      render();
+    }
+
+    function setPowerUp(on){
+      state.powerUp = !!on;
+      persist();
+      render();
+    }
+
+    function persist(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function load(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      try{
+        const parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.selectedPoints)){
+          state = {
+            selectedPoints: parsed.selectedPoints.filter(x => Number.isInteger(x) && x>=1 && x<=30),
+            teamBuilders: [0,1,2].includes(parsed.teamBuilders) ? parsed.teamBuilders : 0,
+            powerUp: !!parsed.powerUp
+          };
+        }
+      }catch(e){}
+    }
+
+    function render(){
+      // circles
+      const selectedSet = new Set(state.selectedPoints);
+      [...circlesEl.children].forEach((btn, idx) => {
+        const n = idx + 1;
+        btn.classList.toggle("selected", selectedSet.has(n));
+        btn.setAttribute("aria-pressed", selectedSet.has(n) ? "true" : "false");
+      });
+
+      // totals
+      const pointsTotal = state.selectedPoints.length;
+      pointsTotalEl.textContent = pointsTotal;
+      tbTotalEl.textContent = state.teamBuilders;
+
+      // badges
+      // Points badge
+      if(pointsTotal >= 30){
+        pointsDot.className = "dot good";
+        pointsBadgeText.textContent = "30+ reached";
+      }else if(pointsTotal >= 20){
+        pointsDot.className = "dot";
+        pointsBadgeText.textContent = "20+ reached";
+      }else{
+        pointsDot.className = "dot bad";
+        pointsBadgeText.textContent = "Keep going";
+      }
+
+      // TB badge
+      if(state.teamBuilders >= 2){
+        tbDot.className = "dot good";
+        tbBadgeText.textContent = "2 achieved";
+      }else if(state.teamBuilders >= 1){
+        tbDot.className = "dot";
+        tbBadgeText.textContent = "1 achieved";
+      }else{
+        tbDot.className = "dot bad";
+        tbBadgeText.textContent = "Add 1+ to qualify";
+      }
+
+      // Levels
+      const lvl1 = (pointsTotal >= 20) && (state.teamBuilders >= 1);
+      const lvl2 = (pointsTotal >= 30) && (state.teamBuilders >= 2);
+      level20.classList.toggle("ok", lvl1);
+      level30.classList.toggle("ok", lvl2);
+
+      // TB buttons
+      [...tbSeg.querySelectorAll("button")].forEach(b=>{
+        const n = Number(b.dataset.tb);
+        b.classList.toggle("active", n === state.teamBuilders);
+      });
+
+      // PowerUp
+      powerUpEl.checked = state.powerUp;
+
+      // Backup box hint
+      if(!backupBox.value.trim()){
+        backupBox.placeholder = "Tip: Tap Export/Backup to copy JSON.\nPaste on another device and press Import.";
+      }
+    }
+
+    /** Actions */
+    resetBtn.addEventListener("click", () => {
+      state = { selectedPoints: [], teamBuilders: 0, powerUp: false };
+      persist();
+      backupBox.value = "";
+      render();
+    });
+
+    exportBtn.addEventListener("click", async () => {
+      const data = JSON.stringify(state, null, 2);
+      backupBox.value = data;
+      backupBox.focus();
+      backupBox.select();
+      try{ await navigator.clipboard.writeText(data); }catch(e){}
+    });
+
+    importBtn.addEventListener("click", () => {
+      const raw = backupBox.value.trim();
+      if(!raw) return;
+      try{
+        const parsed = JSON.parse(raw);
+        if(!parsed || !Array.isArray(parsed.selectedPoints)) return;
+        state = {
+          selectedPoints: parsed.selectedPoints.filter(x => Number.isInteger(x) && x>=1 && x<=30).sort((a,b)=>a-b),
+          teamBuilders: [0,1,2].includes(parsed.teamBuilders) ? parsed.teamBuilders : 0,
+          powerUp: !!parsed.powerUp
+        };
+        persist();
+        render();
+      }catch(e){}
+    });
+
+    powerUpEl.addEventListener("change", (e)=> setPowerUp(e.target.checked));
+    tbSeg.addEventListener("click", (e)=>{
+      const btn = e.target.closest("button");
+      if(!btn) return;
+      setTeamBuilders(Number(btn.dataset.tb));
+    });
+
+    // Boot
+    buildCircles();
+    load();
+    render();
+  </script>
+</body>
+</html>
